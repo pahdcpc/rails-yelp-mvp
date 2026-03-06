@@ -1,0 +1,28 @@
+<div class="container">
+  <h1><%= @restaurant.name %></h1>
+  <p><strong>Categoria:</strong> <%= @restaurant.category %></p>
+  <p><strong>Endereço:</strong> <%= @restaurant.address %></p>
+
+  <hr>
+
+  <h3>Reviews</h3>
+  <% if @restaurant.reviews.any? %>
+    <ul class="list-group mb-4">
+      <% @restaurant.reviews.each do |review| %>
+        <li class="list-group-item">
+          <strong><%= review.rating %> / 5</strong> - <%= review.content %>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p>Ainda não há reviews para este restaurante.</p>
+  <% end %>
+
+  <hr>
+
+  <h3>Deixe a sua Review</h3>
+  <%# Renderiza o partial que já criámos anteriormente %>
+  <%= render "reviews/form", restaurant: @restaurant, review: @review %>
+
+  <%= link_to "Voltar à lista", restaurants_path, class: "btn btn-secondary mt-3" %>
+</div>

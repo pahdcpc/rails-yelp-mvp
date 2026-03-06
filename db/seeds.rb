@@ -1,9 +1,48 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
-#
-# Example:
-#
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
+# db/seeds.rb
+
+puts "A limpar a base de dados..."
+Restaurant.destroy_all
+
+puts "A criar restaurantes..."
+
+# Exemplo 1: Italiano
+Restaurant.create!(
+  name: "La Trattoria",
+  address: "Rua Garrett, Lisboa",
+  phone_number: "213 456 789",
+  category: "italian"
+)
+
+# Exemplo 2: Japonês
+Restaurant.create!(
+  name: "Sushi House",
+  address: "Avenida da Liberdade, Lisboa",
+  phone_number: "210 111 222",
+  category: "japanese"
+)
+
+# Exemplo 3: Francês
+Restaurant.create!(
+  name: "Le Petit Bistro",
+  address: "Rua da Boavista, Porto",
+  phone_number: "223 333 444",
+  category: "french"
+)
+
+# Exemplo 4: Belga
+Restaurant.create!(
+  name: "Belgian Waffles & Beer",
+  address: "Rua das Flores, Porto",
+  phone_number: "220 999 888",
+  category: "belgian"
+)
+
+# Exemplo 5: Chinês
+Restaurant.create!(
+  name: "Grande Muralha",
+  address: "Alameda, Lisboa",
+  phone_number: "218 888 777",
+  category: "chinese"
+)
+
+puts "Sucesso! Criaste #{Restaurant.count} restaurantes."

@@ -1,0 +1,13 @@
+<%= simple_form_for(@restaurant) do |f| %>
+  <div class="form-inputs">
+    <%= f.input :name, placeholder: "Ex: Epicure" %>
+    <%= f.input :address, placeholder: "Ex: 75008 Paris" %>
+    <%= f.input :phone_number %>
+    <%# Usamos 'collection' para garantir que o utilizador escolhe uma categoria válida %>
+    <%= f.input :category, collection: Restaurant::CATEGORIES %>
+  </div>
+
+  <div class="form-actions mt-3">
+    <%= f.button :submit, "Criar Restaurante", class: "btn btn-primary" %>
+  </div>
+<% end %>
